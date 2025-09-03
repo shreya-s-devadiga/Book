@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Bookstore</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .cart {
+      background: #e74c3c;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-left: 15px;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: #ecf0f1;
+    }
+    .hero h2 {
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    .search-box {
+      margin: 20px 0;
+    }
+    .search-box input {
+      padding: 8px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .search-box button {
+      padding: 8px 15px;
+      border: none;
+      background: #2980b9;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .search-box button:hover {
+      background: #1f6391;
+    }
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+    .book-card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .book-card img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .book-card h3 {
+      margin: 10px 0 5px;
+    }
+    .book-card p {
+      font-size: 14px;
+      color: #666;
+    }
+    .book-card button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .book-card button:hover {
+      background: #1e8449;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bookstore</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Books</a>
+      <a href="#">Contact</a>
+      <span class="cart">Cart: <span id="cart-count">0</span></span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to the Online Bookstore</h2>
+    <p>Find your favorite books and discover new ones</p>
+    <div class="search-box">
+      <input type="text" placeholder="Search books...">
+      <button>Search</button>
+    </div>
+  </section>
+
+  <section class="book-grid">
+    <div class="book-card">
+      <img src="https://via.placeholder.com/100x140" alt="Book">
+      <h3>The Great Gatsby</h3>
+      <p>F. Scott Fitzgerald</p>
+      <button onclick="addToCart('The Great Gatsby')">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="https://via.placeholder.com/100x140" alt="Book">
+      <h3>To Kill a Mockingbird</h3>
+      <p>Harper Lee</p>
+      <button onclick="addToCart('To Kill a Mockingbird')">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="https://via.placeholder.com/100x140" alt="Book">
+      <h3>1984</h3>
+      <p>George Orwell</p>
+      <button onclick="addToCart('1984')">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="https://via.placeholder.com/100x140" alt="Book">
+      <h3>Pride and Prejudice</h3>
+      <p>Jane Austen</p>
+      <button onclick="addToCart('Pride and Prejudice')">Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Online Bookstore | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Load cart from local storage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    updateCartCount();
+
+    // Add item to cart
+    function addToCart(bookName) {
+      cart.push(bookName);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      alert(bookName + " added to cart!");
+    }
+
+    // Update cart count in header
+    function updateCartCount() {
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+  </script>
+
+</body>
+</html>
